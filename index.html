@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d5dfc">
+<title>Estuda+ | Plataforma de Estudos</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#68738a;--primary:#6d5dfc;--primary2:#8b7fff;--border:#e5e9f2;--good:#19a974;--danger:#e55353;--shadow:0 12px 35px rgba(29,35,58,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+header{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20}
+.logo{font-size:24px;font-weight:900;color:var(--primary)}.logo span{color:var(--text)}
+.header-actions{display:flex;gap:10px;align-items:center}.btn{padding:11px 17px;border-radius:12px;font-weight:750}.btn-primary{background:var(--primary);color:white}.btn-light{background:#f0efff;color:var(--primary)}.btn-outline{background:white;border:1px solid var(--border);color:var(--text)}
+main{max-width:1200px;margin:auto;padding:30px 5%}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:stretch}
+.hero-card{background:linear-gradient(135deg,#6756f5,#8c7fff);color:white;border-radius:26px;padding:35px;box-shadow:var(--shadow)}
+.hero-card h1{font-size:42px;line-height:1.08;margin:0 0 14px}.hero-card p{font-size:17px;opacity:.92;max-width:650px}
+.stat-card,.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.stat-card{display:flex;flex-direction:column;justify-content:center}.stat{font-size:38px;font-weight:900;color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.card h3{margin-top:0}.muted{color:var(--muted)}.section-title{margin:35px 0 15px;font-size:25px}
+.progress{height:10px;background:#eceef5;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:var(--primary);border-radius:20px}
+.subject{display:flex;align-items:center;justify-content:space-between;margin:14px 0}.badge{padding:6px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#eeeaff;color:var(--primary)}
+.auth-wrap{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:30px}.auth{width:min(450px,100%);background:#fff;border:1px solid var(--border);padding:32px;border-radius:25px;box-shadow:var(--shadow)}
+.auth h1{margin-top:0}.field{margin:14px 0}.field label{display:block;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
+.switch{text-align:center;margin-top:15px;color:var(--muted)}.switch a{color:var(--primary);font-weight:800;cursor:pointer}
+.alert{padding:11px 13px;border-radius:11px;margin:12px 0;background:#fff1f1;color:#a52d2d}.success{background:#eafaf3;color:#14774f}
+nav.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0;margin-bottom:22px}nav.tabs button{background:#fff;border:1px solid var(--border);padding:10px 14px;border-radius:12px;font-weight:750}nav.tabs button.active{background:var(--primary);color:white}
+.quiz-option{display:block;width:100%;text-align:left;background:#f8f9fc;border:1px solid var(--border);padding:14px;border-radius:13px;margin:9px 0}.quiz-option:hover{border-color:var(--primary)}.quiz-option.correct{background:#eafaf3;border-color:var(--good)}.quiz-option.wrong{background:#fff0f0;border-color:var(--danger)}
+.flash{min-height:230px;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#fff,#f4f2ff);border:1px solid var(--border);border-radius:20px;padding:30px;font-size:22px;font-weight:800}
+.price{font-size:38px;font-weight:900}.premium{border:2px solid #8173ff;position:relative}.ribbon{position:absolute;right:18px;top:18px;background:#ffcf4a;color:#604900;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:900}
+.feature-list{padding-left:20px;line-height:1.9}.locked{opacity:.65}.lock{font-size:12px;background:#eee;color:#555;border-radius:7px;padding:3px 6px}
+footer{text-align:center;color:var(--muted);padding:35px}
+@media(max-width:800px){.hero,.grid2,.grid{grid-template-columns:1fr}.hero-card h1{font-size:32px}header{padding:0 4%}.header-actions .btn-light{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Estuda<span>+</span></div>
+  <div class="header-actions" id="headerActions"></div>
+</header>
+
+<section id="authPage" class="auth-wrap">
+  <div class="auth">
+    <div id="loginBox">
+      <h1>Bem-vindo ao Estuda+</h1>
+      <p class="muted">Estude de forma organizada, acompanhe seu progresso e evolua todos os dias.</p>
+      <div id="loginMsg"></div>
+      <div class="field"><label>E-mail</label><input id="loginEmail" type="email" placeholder="voce@email.com"></div>
+      <div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Sua senha"></div>
+      <button class="btn btn-primary" style="width:100%" onclick="login()">Entrar</button>
+      <div class="switch">Ainda não tem conta? <a onclick="showRegister()">Criar cadastro</a></div>
+    </div>
+    <div id="registerBox" class="hidden">
+      <h1>Crie sua conta</h1>
+      <p class="muted">Comece gratuitamente e faça upgrade quando quiser.</p>
+      <div id="registerMsg"></div>
+      <div class="field"><label>Nome</label><input id="regName" placeholder="Seu nome"></div>
+      <div class="field"><label>E-mail</label><input id="regEmail" type="email" placeholder="voce@email.com"></div>
+      <div class="field"><label>Senha</label><input id="regPass" type="password" placeholder="Mínimo de 6 caracteres"></div>
+      <button class="btn btn-primary" style="width:100%" onclick="register()">Criar conta grátis</button>
+      <div class="switch">Já tem uma conta? <a onclick="showLogin()">Entrar</a></div>
+    </div>
+  </div>
+</section>
+
+<main id="app" class="hidden">
+  <nav class="tabs">
+    <button class="active" onclick="tab('inicio',this)">🏠 Início</button>
+    <button onclick="tab('estudar',this)">📚 Estudar</button>
+    <button onclick="tab('quiz',this)">🧠 Quiz</button>
+    <button onclick="tab('flash',this)">🃏 Flashcards</button>
+    <button onclick="tab('progresso',this)">📈 Progresso</button>
+    <button onclick="tab('planos',this)">⭐ Planos</button>
+  </nav>
+
+  <section id="inicio">
+    <div class="hero">
+      <div class="hero-card">
+        <p>SEU ESPAÇO DE APRENDIZAGEM</p>
+        <h1 id="welcome">Olá!</h1>
+        <p>Organize seus estudos, pratique com quizzes e acompanhe sua evolução em um único lugar.</p>
+        <button class="btn" style="background:white;color:#6655ef" onclick="tab('estudar',document.querySelectorAll('.tabs button')[1])">Começar a estudar</button>
+      </div>
+      <div class="stat-card">
+        <span class="muted">Sequência atual</span>
+        <div class="stat" id="streak">1 dia 🔥</div>
+        <span class="muted">Continue estudando para manter sua sequência.</span>
+      </div>
+    </div>
+    <h2 class="section-title">Seu resumo</h2>
+    <div class="grid">
+      <div class="card"><span class="muted">Questões respondidas</span><div class="stat" id="questions">0</div></div>
+      <div class="card"><span class="muted">Acertos</span><div class="stat" id="correct">0%</div></div>
+      <div class="card"><span class="muted">Plano</span><div class="stat" id="plan">Grátis</div></div>
+    </div>
+  </section>
+
+  <section id="estudar" class="hidden">
+    <h2>📚 Central de Estudos</h2>
+    <p class="muted">Escolha uma matéria e avance no seu ritmo.</p>
+    <div class="grid">
+      <div class="card"><h3>📐 Matemática</h3><p class="muted">Álgebra, porcentagem e raciocínio.</p><div class="progress"><div style="width:35%"></div></div><br><button class="btn btn-primary" onclick="startQuiz('Matemática')">Praticar</button></div>
+      <div class="card"><h3>📖 Português</h3><p class="muted">Gramática, interpretação e literatura.</p><div class="progress"><div style="width:52%"></div></div><br><button class="btn btn-primary" onclick="startQuiz('Português')">Praticar</button></div>
+      <div class="card"><h3>🌎 História</h3><p class="muted">Brasil e história mundial.</p><div class="progress"><div style="width:20%"></div></div><br><button class="btn btn-primary" onclick="startQuiz('História')">Praticar</button></div>
+      <div class="card"><h3>🧪 Ciências</h3><p class="muted">Biologia, química e física.</p><div class="progress"><div style="width:15%"></div></div><br><button class="btn btn-primary" onclick="startQuiz('Ciências')">Praticar</button></div>
+      <div class="card premium"><span class="ribbon">PREMIUM</span><h3>🎯 Plano de estudos IA</h3><p class="muted">Planejamento personalizado conforme seus objetivos.</p><button class="btn btn-primary" onclick="premiumFeature()">Conhecer Premium</button></div>
+      <div class="card premium"><span class="ribbon">PREMIUM</span><h3>📊 Simulados avançados</h3><p class="muted">Simulados completos e relatórios detalhados.</p><button class="btn btn-primary" onclick="premiumFeature()">Liberar recurso</button></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <h2>🧠 Quiz</h2>
+    <div class="card">
+      <span class="badge" id="quizSubject">Conhecimentos</span>
+      <h2 id="questionText">Escolha uma matéria em Central de Estudos.</h2>
+      <div id="options"></div>
+      <p id="quizFeedback" class="muted"></p>
+      <button class="btn btn-primary" id="nextQuestion" onclick="nextQuestion()" style="display:none">Próxima questão</button>
+    </div>
+  </section>
+
+  <section id="flash" class="hidden">
+    <h2>🃏 Flashcards</h2>
+    <div class="card">
+      <div class="flash" id="flashCard">Clique em “Virar cartão” para começar.</div><br>
+      <button class="btn btn-primary" onclick="flipFlash()">Virar cartão</button>
+      <button class="btn btn-outline" onclick="nextFlash()">Próximo</button>
+    </div>
+  </section>
+
+  <section id="progresso" class="hidden">
+    <h2>📈 Seu progresso</h2>
+    <div class="grid2">
+      <div class="card"><h3>Aproveitamento geral</h3><div class="stat" id="progressPct">0%</div><div class="progress"><div id="progressBar" style="width:0%"></div></div><p class="muted">Baseado nas questões respondidas.</p></div>
+      <div class="card"><h3>Metas</h3><p>🎯 10 questões por dia</p><p>🔥 Manter uma sequência</p><p>📚 Revisar conteúdos</p></div>
+    </div>
+  </section>
+
+  <section id="planos" class="hidden">
+    <h2>⭐ Escolha seu plano</h2>
+    <div class="grid2">
+      <div class="card"><h3>Grátis</h3><div class="price">R$ 0</div><p class="muted">Para começar seus estudos.</p><ul class="feature-list"><li>Cadastro e login</li><li>Matérias básicas</li><li>Quizzes básicos</li><li>Flashcards</li><li>Acompanhamento básico</li></ul><button class="btn btn-outline" disabled>Plano atual</button></div>
+      <div class="card premium"><span class="ribbon">RECOMENDADO</span><h3>Premium</h3><div class="price">R$ 19,90<span style="font-size:15px">/mês</span></div><p class="muted">Mais recursos para acelerar sua evolução.</p><ul class="feature-list"><li>Tudo do Grátis</li><li>Simulados avançados</li><li>Plano de estudos personalizado</li><li>Relatórios detalhados</li><li>Mais conteúdos e questões</li><li>Recursos exclusivos</li></ul><button class="btn btn-primary" onclick="upgrade()">Ativar Premium (demonstração)</button></div>
+    </div>
+  </section>
+  <footer>Estuda+ — protótipo funcional para seu novo empreendimento.</footer>
+</main>
+
+<script>
+const DB='estudamais_users_v1', SESSION='estudamais_session_v1';
+let user=null, quizIndex=0, quizScore=0, currentQuiz=[], flashIndex=0, flashFront=true;
+
+const quizzes={
+"Matemática":[
+ {q:"Quanto é 20% de 150?",o:["20","30","35","40"],a:1},
+ {q:"Qual é o resultado de 8 × 7?",o:["54","56","64","48"],a:1},
+ {q:"Se x + 12 = 20, qual é x?",o:["6","8","10","12"],a:1}],
+"Português":[
+ {q:"Qual palavra está escrita corretamente?",o:["Excessão","Exceção","Eceção","Excessãoo"],a:1},
+ {q:"Qual é o plural de cidadão?",o:["Cidadões","Cidadãos","Cidadães","Cidadãoses"],a:1},
+ {q:"Em 'A menina estudou', qual é o verbo?",o:["A","menina","estudou","nenhuma"],a:2}],
+"História":[
+ {q:"Qual foi o país que colonizou o Brasil?",o:["Espanha","Portugal","França","Inglaterra"],a:1},
+ {q:"Em que ano ocorreu a Independência do Brasil?",o:["1500","1822","1889","1808"],a:1},
+ {q:"Quem foi o primeiro imperador do Brasil?",o:["Dom Pedro I","Dom Pedro II","Tiradentes","Getúlio Vargas"],a:0}],
+"Ciências":[
+ {q:"Qual planeta é conhecido como planeta vermelho?",o:["Vênus","Marte","Júpiter","Saturno"],a:1},
+ {q:"Qual gás é essencial para a respiração humana?",o:["Oxigênio","Hélio","Hidrogênio","Metano"],a:0},
+ {q:"Qual é o estado da água a 0°C em condições comuns?",o:["Gasoso","Plasma","Sólido/líquido em transição","Somente gasoso"],a:2}]
+};
+const flashcards=[
+["O que é fotossíntese?","Processo pelo qual plantas produzem matéria orgânica usando luz, água e CO₂."],
+["O que é porcentagem?","Uma razão expressa em partes de 100."],
+["O que é sujeito?","Termo da oração sobre o qual se declara alguma informação."],
+["O que é democracia?","Sistema político baseado na participação dos cidadãos e na escolha de representantes."],
+["O que é energia?","Grandeza associada à capacidade de realizar trabalho ou provocar transformações."]
+];
+
+function users(){return JSON.parse(localStorage.getItem(DB)||'[]')}
+function saveUsers(u){localStorage.setItem(DB,JSON.stringify(u))}
+function showRegister(){loginBox.classList.add('hidden');registerBox.classList.remove('hidden')}
+function showLogin(){registerBox.classList.add('hidden');loginBox.classList.remove('hidden')}
+function register(){
+ let name=regName.value.trim(),email=regEmail.value.trim().toLowerCase(),pass=regPass.value;
+ if(!name||!email||pass.length<6){registerMsg.innerHTML='<div class="alert">Preencha os campos e use uma senha com pelo menos 6 caracteres.</div>';return}
+ let us=users(); if(us.some(x=>x.email===email)){registerMsg.innerHTML='<div class="alert">Este e-mail já está cadastrado.</div>';return}
+ us.push({id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(),name,email,pass,plan:'free',questions:0,correct:0,created:new Date().toISOString()});saveUsers(us);
+ registerMsg.innerHTML='<div class="alert success">Conta criada! Agora faça login.</div>';showLogin();loginEmail.value=email;
+}
+function login(){
+ let email=loginEmail.value.trim().toLowerCase(),pass=loginPass.value,found=users().find(x=>x.email===email&&x.pass===pass);
+ if(!found){loginMsg.innerHTML='<div class="alert">E-mail ou senha incorretos.</div>';return}
+ user=found;localStorage.setItem(SESSION,found.id);openApp();
+}
+function openApp(){
+ if(!user){let id=localStorage.getItem(SESSION);user=users().find(x=>x.id===id)}
+ if(!user)return;
+ authPage.classList.add('hidden');app.classList.remove('hidden');
+ headerActions.innerHTML='<span class="muted">Olá, '+esc(user.name)+'</span><button class="btn btn-light" onclick="logout()">Sair</button>';
+ welcome.textContent='Olá, '+user.name+'! 👋'; plan.textContent=user.plan==='premium'?'Premium':'Grátis';updateStats();renderFlash();
+}
+function logout(){localStorage.removeItem(SESSION);user=null;app.classList.add('hidden');authPage.classList.remove('hidden');headerActions.innerHTML=''}
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function tab(id,btn){document.querySelectorAll('#app>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function startQuiz(subject){currentQuiz=quizzes[subject];quizIndex=0;quizScore=0;tab('quiz',document.querySelectorAll('.tabs button')[2]);renderQuestion()}
+function renderQuestion(){
+ let q=currentQuiz[quizIndex];quizSubject.textContent='Quiz • '+Object.keys(quizzes).find(k=>quizzes[k]===currentQuiz);questionText.textContent=q.q;options.innerHTML=q.o.map((x,i)=>'<button class="quiz-option" onclick="answer('+i+')">'+x+'</button>').join('');quizFeedback.textContent='';nextQuestion.style.display='none';
+}
+function answer(i){
+ let q=currentQuiz[quizIndex], buttons=document.querySelectorAll('.quiz-option');buttons.forEach(b=>b.disabled=true);
+ if(i===q.a){buttons[i].classList.add('correct');quizScore++;quizFeedback.textContent='✅ Muito bem!';}else{buttons[i].classList.add('wrong');buttons[q.a].classList.add('correct');quizFeedback.textContent='❌ Quase! A resposta correta está destacada.'}
+ user.questions++; if(i===q.a)user.correct++; persist();updateStats();nextQuestion.style.display='inline-block';
+}
+function nextQuestion(){quizIndex++;if(quizIndex>=currentQuiz.length){questionText.textContent='🎉 Quiz concluído!';options.innerHTML='';quizFeedback.textContent='Você acertou '+quizScore+' de '+currentQuiz.length+'.';nextQuestion.style.display='none';return}renderQuestion()}
+function persist(){let us=users().map(x=>x.id===user.id?user:x);saveUsers(us)}
+function updateStats(){let pct=user.questions?Math.round(user.correct/user.questions*100):0;questions.textContent=user.questions;correct.textContent=pct+'%';progressPct.textContent=pct+'%';progressBar.style.width=pct+'%';plan.textContent=user.plan==='premium'?'Premium':'Grátis'}
+function renderFlash(){flashFront=true;flashCard.textContent='Clique em “Virar cartão” para começar.'}
+function flipFlash(){let [f,b]=flashcards[flashIndex];flashFront=!flashFront;flashCard.textContent=flashFront?f:b}
+function nextFlash(){flashIndex=(flashIndex+1)%flashcards.length;flashFront=true;flashCard.textContent=flashcards[flashIndex][0]}
+function premiumFeature(){if(user.plan!=='premium')tab('planos',document.querySelectorAll('.tabs button')[5]);else alert('Recurso Premium disponível!')}
+function upgrade(){user.plan='premium';persist();updateStats();alert('Premium ativado em modo demonstração. Em produção, conecte um gateway de pagamento.')}
+(function(){openApp()})()
+</script>
+</body>
+</html>
